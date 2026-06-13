@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Graphing Calculator Pro | By Bhagwati Sharan Pandey</title>
+    <meta name="description" content="An advanced online graphing calculator created by Bhagwati Sharan Pandey. Plot sin x, cos x, log, and custom mathematical equations with ease.">
+    <meta name="keywords" content="Graphing Calculator, Desmos alternative, Bhagwati Sharan Pandey, math graph tool, online graph plotter, advanced graph calculator">
+    <meta name="author" content="Bhagwati Sharan Pandey">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hammerjs@2.0.8"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #38bdf8;
+            margin-bottom: 5px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        /* Owner Credit Badge */
+        .owner-badge {
+            text-align: center;
+            font-size: 12px;
+            color: #a855f7;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .input-box {
+            width: 100%;
+            padding: 14px;
+            background: #0f172a;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 18px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        .input-box:focus {
+            border-color: #38bdf8;
+        }
+
+        /* Dual Keyboard Setup */
+        .keyboard-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .keyboard {
+            display: grid;
+            gap: 8px;
+        }
+
+        .functions-kbd { grid-template-columns: repeat(3, 1fr); }
+        .numeric-kbd { grid-template-columns: repeat(4, 1fr); }
+
+        button {
+            padding: 12px 5px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .btn-func { background: #0369a1; color: #e0f2fe; }
+        
+        /* Specialized styling for variables X and Y */
+        .btn-var { background: #f59e0b; color: #0f172a; font-size: 16px; font-weight: bold; }
+        
+        .btn-num { background: #334155; color: #f8fafc; }
+        .btn-op { background: #475569; color: #38bdf8; font-size: 16px; }
+        .btn-action { background: #ef4444; color: white; }
+        .btn-plot { background: #10b981; color: white; grid-column: span 2; font-size: 16px; }
+
+        button:active { transform: scale(0.95); opacity: 0.9; }
+
+        .graph-container {
+            width: 100%;
+            max-width: 600px;
+            background: #1e293b;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        .instructions {
+            text-align: center;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        /* Professional Copyright Footer */
+        footer {
+            text-align: center;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: auto;
+            padding: 15px;
+            line-height: 1.6;
+            border-top: 1px solid #334155;
+            width: 100%;
+            max-width: 600px;
+        }
+        footer a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Graphing Calculator Pro</h2>
+        <div class="owner-badge">BY BHAGWATI SHARAN PANDEY</div>
+        
+        <input type="text" id="equation" class="input-box" value="sin(x)" placeholder="Equation will appear here..." readonly>
+        
+        <div class="keyboard-container">
+            <div class="keyboard functions-kbd">
+                <button class="btn-func" onclick="input('sin(')">sin</button>
+                <button class="btn-func" onclick="input('cos(')">cos</button>
+                <button class="btn-func" onclick="input('tan(')">tan</button>
+                <button class="btn-func" onclick="input('log(')">log</button>
+                <button class="btn-func" onclick="input('ln(')">ln</button>
+                <button class="btn-func" onclick="input('exp(')">e<sup>x</sup></button>
+                <button class="btn-func" onclick="input('^2')">x²</button>
+                <button class="btn-func" onclick="input('^')">x<sup>y</sup></button>
+                <button class="btn-func" onclick="input('sqrt(')">√</button>
+                
+                <button class="btn-var" onclick="input('x')">X</button>
+                <button class="btn-var" onclick="input('y')">Y</button>
+                
+                <button class="btn-func" onclick="input('pi')">π</button>
+                <button class="btn-func" style="grid-column: span 1.5;" onclick="input('(')">(</button>
+                <button class="btn-func" style="grid-column: span 1.5;" onclick="input(')')">)</button>
+            </div>
+
+            <div class="keyboard numeric-kbd">
+                <button class="btn-num" onclick="input('7')">7</button>
+                <button class="btn-num" onclick="input('8')">8</button>
+                <button class="btn-num" onclick="input('9')">9</button>
+                <button class="btn-op" onclick="input('/')">/</button>
+
+                <button class="btn-num" onclick="input('4')">4</button>
+                <button class="btn-num" onclick="input('5')">5</button>
+                <button class="btn-num" onclick="input('6')">6</button>
+                <button class="btn-op" onclick="input('*')">*</button>
+
+                <button class="btn-num" onclick="input('1')">1</button>
+                <button class="btn-num" onclick="input('2')">2</button>
+                <button class="btn-num" onclick="input('3')">3</button>
+                <button class="btn-op" onclick="input('-')">-</button>
+
+                <button class="btn-num" onclick="input('0')">0</button>
+                <button class="btn-num" onclick="input('.')">.</button>
+                <button class="btn-op" onclick="input('+')">+</button>
+                <button class="
